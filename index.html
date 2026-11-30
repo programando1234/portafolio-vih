@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prevención, diagnóstico y reducción del estigma frente al VIH</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#F2F6F6;--surface:#FFFFFF;--ink:#13262D;--muted:#4C6169;--teal:#0E5A62;--soft:#D9E8E9;--line:#C5D6D8;--ribbon:#C8102E;--on-teal:#FFFFFF;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Source Sans 3","Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A1E;--surface:#16272D;--ink:#E7F0F1;--muted:#9BB3B9;--teal:#6FC3CB;--soft:#1D3840;--line:#2A4750;--ribbon:#FF5A70;--on-teal:#0E1A1E}}
+:root[data-theme="dark"]{--bg:#0E1A1E;--surface:#16272D;--ink:#E7F0F1;--muted:#9BB3B9;--teal:#6FC3CB;--soft:#1D3840;--line:#2A4750;--ribbon:#FF5A70;--on-teal:#0E1A1E}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--ribbon);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 16px;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--muted);font:600 15px var(--body);padding:8px 12px;border-radius:999px}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav a.on{background:var(--teal);color:var(--on-teal)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:72px 0 8px}
+.hoja{font:600 15px var(--body);color:var(--muted);margin-bottom:10px}
+h2{font-size:clamp(30px,5vw,46px);font-weight:800;margin-bottom:20px;max-width:20ch}
+h3{font-size:22px;font-weight:700;margin-bottom:8px}
+
+/* Hero */
+.hero{padding:64px 0 48px;background:var(--teal);color:var(--on-teal);position:relative;overflow:hidden}
+.hero .wrap{position:relative}
+.hero small{display:block;font:600 16px var(--body);opacity:.85;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,7vw,72px);font-weight:800;max-width:15ch}
+.hero .sub{font-size:20px;max-width:52ch;margin-top:22px;opacity:.95}
+.ribbon{position:absolute;right:20px;top:-12px;width:clamp(70px,14vw,150px);opacity:.95}
+.quote{margin-top:34px;padding:18px 22px;border-left:5px solid var(--ribbon);background:rgba(255,255,255,.12);max-width:62ch;font-size:19px}
+.quote b{display:block;font:700 15px var(--body);margin-bottom:4px}
+.hero .go{display:inline-block;margin-top:28px;background:var(--surface);color:var(--ink);text-decoration:none;font:700 17px var(--body);padding:13px 22px;border-radius:8px}
+
+/* Bloques */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card p{margin:0;color:var(--muted);font-size:17px}
+.callout{background:var(--soft);border-radius:10px;padding:22px 24px;margin-top:20px;max-width:68ch}
+.callout p{margin:0}
+.tool{border-top:4px solid var(--teal)}
+
+/* Medidor CD4 */
+.gauge{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+.bar{display:flex;height:44px;border-radius:8px;overflow:hidden;font:700 14px var(--body)}
+.bar div{display:flex;align-items:center;justify-content:center;padding:0 10px;text-align:center}
+.bar .a{flex:3;background:var(--teal);color:var(--on-teal)}
+.bar .b{flex:1.4;background:var(--ribbon);color:#fff}
+.gauge p{margin:12px 0 0;color:var(--muted);font-size:16px;max-width:none}
+
+/* Etapas */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.tabs button{font:600 16px var(--body);padding:11px 18px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--teal);color:var(--on-teal);border-color:var(--teal)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;min-height:150px}
+.panel[hidden]{display:none}
+.panel p{margin:0}
+
+/* Mitos */
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:20px}
+.two>div{border-radius:10px;padding:24px}
+.yes{background:var(--soft)}
+.no{background:var(--surface);border:2px solid var(--teal)}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin-bottom:6px}
+
+/* Riesgos */
+.risk{display:grid;gap:0;margin-top:20px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.risk div{padding:20px 24px;border-top:1px solid var(--line)}
+.risk div:first-child{border-top:0}
+.risk h3{font-size:19px;margin-bottom:4px}
+.risk p{margin:0;color:var(--muted);font-size:17px}
+
+/* Flujo */
+.flow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;counter-reset:s}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 20px 20px 64px;position:relative}
+.flow div::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:var(--on-teal);font:700 17px/32px var(--head);text-align:center}
+.flow p{margin:0;color:var(--muted);font-size:17px}
+
+/* Fuentes */
+.refs{padding-left:22px;font-size:16px;color:var(--muted)}
+.refs li{margin-bottom:10px;max-width:80ch;overflow-wrap:anywhere}
+.fases{display:grid;gap:12px;margin-top:18px}
+.fases .card{padding:16px 20px}
+.fases h3{font-size:18px;margin-bottom:2px}
+footer{margin-top:80px;background:var(--surface);border-top:1px solid var(--line);padding:40px 0 48px;font-size:16px;color:var(--muted)}
+footer b{color:var(--ink)}
+footer ul{list-style:none;padding:0;margin:8px 0 16px;columns:2 260px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hoja{display:inline-block;background:var(--soft);color:var(--teal);padding:4px 14px;border-radius:999px}
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:0;background:var(--ribbon);z-index:12}
+.key{display:flex;gap:16px;align-items:flex-start;margin-top:26px;padding:18px 22px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--ribbon);max-width:68ch}
+.key i{flex:none;font-style:normal;font-size:28px;line-height:1}
+.key p{margin:0;font-size:17px}
+.key b{font-family:var(--head)}
+.myths{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:26px}
+.myth{text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:20px;cursor:pointer;min-height:150px;display:flex;flex-direction:column;gap:10px}
+.myth:hover{border-color:var(--teal)}
+.myth .tag{font:700 14px var(--body);color:var(--muted)}
+.myth .ans{display:none;font-size:16px;color:var(--muted)}
+.myth.open .ans{display:block}
+.myth.open.m{border-color:var(--ribbon)}.myth.open.r{border-color:var(--teal);background:var(--soft)}
+.myth.open .tag{color:var(--ink)}
+.quizbox{margin-top:24px;display:grid;gap:16px}
+.qq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.qq h3{font-size:19px;margin-bottom:12px}
+.qq button{display:block;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin-top:8px;cursor:pointer}
+.qq button:hover:not(:disabled){border-color:var(--teal)}
+.qq button.ok{background:var(--soft);border-color:var(--teal);font-weight:600}
+.qq button.bad{border-color:var(--ribbon)}
+.qq .fb{margin:12px 0 0;font-size:16px;color:var(--muted)}
+#score{font:700 22px var(--head);margin-top:18px}
+</style>
+</head>
+<body>
+<nav aria-label="Hojas del portafolio">
+  <a href="#inicio">Inicio</a><a href="#portafolio">Portafolio digital</a><a href="#vih">¿Qué es el VIH?</a><a href="#etapas">Etapas</a><a href="#transmision">Transmisión y mitos</a><a href="#riesgo">Factores de riesgo</a><a href="#prevencion">Prevención</a><a href="#diagnostico">Diagnóstico</a><a href="#tar">Tratamiento</a><a href="#cierre">Fuentes y conclusiones</a>
+</nav>
+
+<div id="prog"></div>
+<header class="hero" id="inicio">
+  <svg class="ribbon" viewBox="0 0 100 150" aria-hidden="true"><path d="M50 4c-14 0-24 10-24 24 0 12 7 22 14 36L14 142l22-14 14 18 14-18 22 14-26-78c7-14 14-24 14-36C74 14 64 4 50 4z" fill="#C8102E"/><circle cx="50" cy="30" r="9" fill="#13262D" opacity=".18"/></svg>
+  <div class="wrap">
+    <small>Facultad de Ciencias de la Salud · Medicina Humana · Herramientas Digitales</small>
+    <h1>Prevención, diagnóstico y reducción del estigma frente al VIH</h1>
+    <p class="sub">Un proyecto educativo en entornos digitales, pensado para que la juventud cuente con información rigurosa, decida con criterio y trate con empatía a quienes viven con VIH.</p>
+    <div class="quote"><b>Pregunta orientadora</b>¿Cómo pueden utilizarse las herramientas digitales para buscar, organizar y comunicar información confiable sobre el VIH en un portafolio digital académico?</div>
+    <a class="go" href="#vih">Empezar a leer</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="portafolio">
+  <div class="hoja">Hoja 2</div>
+  <h2>Fundamentación del portafolio digital</h2>
+  <p>Un portafolio digital organiza, almacena y presenta evidencias de aprendizaje: textos, imágenes, infografías, videos, enlaces y reflexiones. Con él se muestra el progreso académico, se practica la autoevaluación y se reflexiona de forma crítica sobre el propio proceso.</p>
+  <div class="grid">
+    <div class="card"><h3>En lo académico</h3><p>Favorece la evaluación continua, la autonomía y la responsabilidad del estudiante, y hace más dinámica la presentación de evidencias.</p></div>
+    <div class="card"><h3>En lo profesional</h3><p>Sirve como carta de presentación: muestra competencias, experiencias y proyectos, y se comparte y actualiza fácilmente en línea.</p></div>
+  </div>
+  <h3 style="margin-top:36px">Herramientas utilizadas</h3>
+  <div class="grid">
+    <div class="card tool"><h3>Canva</h3><p>Portadas, infografías, afiches, diapositivas y esquemas visuales.</p></div>
+    <div class="card tool"><h3>Genially</h3><p>Infografías animadas, presentaciones dinámicas, líneas de tiempo y mapas conceptuales.</p></div>
+    <div class="card tool"><h3>Google Sites, Drive y Docs</h3><p>Sitio adaptable a distintos dispositivos, almacenamiento compartido y edición colaborativa del equipo.</p></div>
+  </div>
+</section>
+
+<section id="vih">
+  <div class="hoja">Hoja 3</div>
+  <h2>¿Qué es el VIH y cómo actúa?</h2>
+  <p>El Virus de la Inmunodeficiencia Humana ataca de manera selectiva a los linfocitos T CD4, células clave para coordinar la respuesta inmunitaria. A medida que el virus se replica dentro de ellas y las deteriora, las defensas del cuerpo bajan y aumenta la vulnerabilidad frente a infecciones y ciertas neoplasias.</p>
+  <div class="gauge">
+    <h3>VIH y sida no son lo mismo</h3>
+    <div class="bar" role="img" aria-label="Infección por VIH y, en su fase más avanzada, sida">
+      <div class="a">Infección por VIH</div><div class="b">Sida</div>
+    </div>
+    <p>La fase más avanzada, el síndrome de inmunodeficiencia adquirida (sida), aparece cuando los linfocitos CD4 bajan de 200 células/mm³ o surgen infecciones oportunistas características. Sin terapia, este tránsito puede tardar desde un par de años hasta más de una década, según cada persona.</p>
+  </div>
+<div class="key"><i>💡</i><p><b>Idea clave:</b> tener VIH no es tener sida. El sida es la fase más avanzada y, con tratamiento a tiempo, se puede evitar.</p></div>
+</section>
+
+<section id="etapas">
+  <div class="hoja">Hoja 4</div>
+  <h2>Etapas y síntomas del VIH</h2>
+  <p>El cuadro clínico no sigue un patrón único: cambia según el tiempo de evolución.</p>
+  <div class="tabs" role="tablist" aria-label="Etapas de la infección">
+    <button role="tab" id="t0" aria-selected="true" aria-controls="p0">Etapa aguda</button>
+    <button role="tab" id="t1" aria-selected="false" aria-controls="p1">Etapa crónica o de latencia</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2">Fase avanzada (sida)</button>
+  </div>
+  <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0"><p>Tras las primeras semanas de la exposición, algunas personas no sienten malestar y otras tienen síntomas parecidos a una gripe: fiebre, cefalea, molestias en la garganta o brotes en la piel. La carga viral y la capacidad de transmisión suelen ser altas, y aun así con frecuencia pasa inadvertida.</p></div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden><p>El virus sigue multiplicándose y reduce poco a poco las células CD4. La persona puede no tener molestias visibles, o solo una inflamación prolongada de los ganglios linfáticos, durante largo tiempo.</p></div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden><p>Sin tratamiento, el deterioro inmunológico grave puede asociarse con pérdida de peso notable, fiebre persistente, diarrea continua o tos prolongada, además de tuberculosis, meningitis criptocócica, infecciones bacterianas severas, linfomas o sarcoma de Kaposi.</p></div>
+<div class="key"><i>🔎</i><p><b>Idea clave:</b> en la etapa aguda y en la crónica puede no haber síntomas visibles. Por eso la única forma de saberlo es hacerse la prueba.</p></div>
+</section>
+
+<section id="transmision">
+  <div class="hoja">Hoja 5</div>
+  <h2>Vías de transmisión y mitos</h2>
+  <p>La transmisión ocurre cuando fluidos corporales con virus (principalmente sangre, semen, secreciones vaginales o leche materna) entran en contacto con mucosas, tejidos lesionados o el torrente sanguíneo de otra persona.</p>
+  <div class="two">
+    <div class="yes"><h3>Sí puede transmitirse por</h3><ul class="plain"><li>Sangre</li><li>Semen</li><li>Secreciones vaginales</li><li>Leche materna</li></ul></div>
+    <div class="no"><h3>No se transmite por</h3><ul class="plain"><li>Saludar de mano, abrazar o besar</li><li>Compartir utensilios, alimentos o agua</li><li>Compartir sanitarios</li><li>Picaduras de mosquitos u otros insectos</li></ul></div>
+  </div>
+  <div class="callout"><p>Convivir, estudiar y trabajar con una persona que vive con VIH no implica riesgo. Un trato empático e informado reduce el estigma y la discriminación.</p></div>
+<h3 style="margin-top:40px">¿Mito o realidad?</h3>
+<p>Toca cada tarjeta y descubre la respuesta.</p>
+<div class="myths" id="myths"></div>
+</section>
+
+<section id="riesgo">
+  <div class="hoja">Hoja 6</div>
+  <h2>Factores de riesgo</h2>
+  <div class="risk">
+    <div><h3>Relaciones sexuales sin protección</h3><p>Prácticas anales o vaginales sin preservativo de látex o poliuretano aumentan la exposición a fluidos infecciosos.</p></div>
+    <div><h3>Otras infecciones de transmisión sexual</h3><p>Sífilis, gonorrea, clamidiasis, herpes o vaginosis bacteriana facilitan la adquisición y el paso del virus.</p></div>
+    <div><h3>Sangre o material contaminado</h3><p>Compartir o reutilizar agujas y jeringas, procedimientos o tatuajes con instrumental mal esterilizado, o accidentes con objetos punzocortantes en entornos sanitarios.</p></div>
+    <div><h3>Transmisión vertical</h3><p>De una gestante con VIH sin tratamiento hacia su hijo durante la gestación, el parto o la lactancia.</p></div>
+  </div>
+</section>
+
+<section id="prevencion">
+  <div class="hoja">Hoja 7</div>
+  <h2>Prevención combinada e indetectabilidad</h2>
+  <p>El riesgo se reduce combinando medidas de salud pública, conducta preventiva y terapias antirretrovirales.</p>
+  <div class="grid">
+    <div class="card"><h3>Barreras y prácticas seguras</h3><p>Preservativos externos o internos en cada relación sexual y no compartir jeringas ni insumos de inyección.</p></div>
+    <div class="card"><h3>Profilaxis farmacológica</h3><p>PrEP oral con tenofovir, anillo vaginal de dapivirina o inyectables de acción prolongada como cabotegravir y lenacapavir, además de fármacos tras una exposición reciente o para prevención maternoinfantil.</p></div>
+    <div class="card"><h3>Detección oportuna y reducción de daños</h3><p>Pruebas periódicas de VIH, diagnóstico y tratamiento de otras ITS, y acceso a programas de reducción de daños.</p></div>
+  </div>
+  <div class="callout" style="border-left:5px solid var(--ribbon)"><h3>Indetectable = intransmisible</h3><p>Cuando una persona con VIH toma su medicación de forma continua y mantiene la carga viral por debajo de niveles detectables, no transmite el virus por vía sexual a sus parejas.</p></div>
+</section>
+
+<section id="diagnostico">
+  <div class="hoja">Hoja 8</div>
+  <h2>Diagnóstico oportuno</h2>
+  <p>La evaluación clínica por sí sola no confirma el VIH, porque los síntomas iniciales o tardíos pueden confundirse con otras enfermedades. El diagnóstico exige pruebas de laboratorio en sangre, suero, plasma o fluido oral.</p>
+  <div class="flow">
+    <div><h3>Tamizaje</h3><p>Ensayo de cribado o prueba rápida, con resultados en el mismo punto de atención.</p></div>
+    <div><h3>Confirmación</h3><p>Prueba confirmatoria o determinación virológica para verificar el resultado con certeza.</p></div>
+    <div><h3>Vinculación</h3><p>Acceso inmediato a la atención médica.</p></div>
+  </div>
+<div class="key"><i>🧪</i><p><b>Idea clave:</b> tamizaje, confirmación y atención médica inmediata. Un resultado se verifica siempre con una segunda prueba.</p></div>
+</section>
+
+<section id="tar">
+  <div class="hoja">Hoja 9</div>
+  <h2>Tratamiento antirretroviral (TAR)</h2>
+  <p>Es una combinación de fármacos, en comprimidos diarios o inyectables programados, que bloquea la multiplicación del virus en el organismo.</p>
+  <div class="callout"><h3>Beneficios de iniciar temprano y no interrumpir</h3><p>Aunque el TAR no elimina el virus del cuerpo, la adherencia constante preserva o recupera la función inmunológica, reduce la carga viral a niveles indetectables, frena el avance hacia el sida y evita la transmisión sexual del VIH.</p></div>
+<div class="key"><i>💊</i><p><b>Idea clave:</b> el TAR no cura, pero con adherencia constante la persona vive con salud y no transmite el virus por vía sexual.</p></div>
+</section>
+
+<section id="quiz">
+  <div class="hoja">Pon a prueba lo aprendido</div>
+  <h2>Mini quiz de 4 preguntas</h2>
+  <div class="quizbox" id="quizbox"></div>
+  <div id="score" aria-live="polite"></div>
+</section>
+
+<section id="cierre">
+  <div class="hoja">Hoja 10</div>
+  <h2>Metodología, fuentes y conclusiones</h2>
+  <p>El trabajo tiene un enfoque documental y descriptivo, con fines estrictamente pedagógicos: no hay experimentación clínica ni datos sensibles de pacientes.</p>
+  <div class="fases">
+    <div class="card"><h3>Fase 1. Delimitación y planificación</h3><p>Propósito, población de interés, esquema inicial y responsabilidades del equipo.</p></div>
+    <div class="card"><h3>Fase 2. Búsqueda y verificación</h3><p>Scielo y Google Académico, más los portales de la OMS, ONUSIDA y MINSA/CDC Perú, registrando autor, año, enlace y fecha de consulta.</p></div>
+    <div class="card"><h3>Fase 3. Organización y sistematización</h3><p>Conceptos básicos, transmisión, prevención, diagnóstico, situación epidemiológica y comunicación sin estigma.</p></div>
+    <div class="card"><h3>Fase 4. Diseño digital</h3><p>Canva para infografías, Google Drive y Docs para trabajo en equipo, y ChatGPT solo para ordenar ideas y revisar redacción, contrastando todo con la fuente original.</p></div>
+    <div class="card"><h3>Fase 5. Revisión y reflexión</h3><p>Coherencia, exactitud, citas, referencias, legibilidad y enlaces antes de publicar.</p></div>
+  </div>
+
+  <h3 style="margin-top:40px">Conclusiones</h3>
+  <p>Sistematizar información científica permite distinguir con precisión la infección por VIH de su etapa avanzada, el sida, y entender por qué la clínica no basta: son indispensables las pruebas de laboratorio y el cribado oportuno.</p>
+  <p>La transmisión ocurre solo cuando fluidos con virus llegan a mucosas, tejidos lesionados o al torrente sanguíneo. Abrazar, dar la mano, compartir utensilios o las picaduras de insectos quedan descartados.</p>
+  <p>Reducir el riesgo exige prevención combinada: barreras, control de otras ITS, manejo seguro de material punzocortante, profilaxis cuando corresponda y TAR temprano y constante, que permite alcanzar la supresión viral. Así la juventud y la comunidad cuentan con criterios para tomar decisiones responsables sobre su salud.</p>
+
+  <h3 style="margin-top:40px">Referencias</h3>
+  <ol class="refs">
+    <li>Organización Mundial de la Salud. VIH y sida. Ginebra: OMS; 15 de julio de 2025. <a href="https://www.who.int/es/news-room/fact-sheets/detail/hiv-aids">who.int/es/news-room/fact-sheets/detail/hiv-aids</a></li>
+    <li>ONUSIDA. Hoja informativa: últimas estadísticas sobre el estado de la epidemia de sida. Ginebra: ONUSIDA; 2025. <a href="https://www.unaids.org/es/resources/fact-sheet">unaids.org/es/resources/fact-sheet</a></li>
+    <li>Arimetrics. Qué es Portfolio Digital: definición, significado y para qué sirve. Madrid: Arimetrics. <a href="https://www.arimetrics.com/glosario-digital/portfolio-digital">arimetrics.com/glosario-digital/portfolio-digital</a></li>
+    <li>Ros M. La actitud de los docentes ante el diseño instruccional tecnológico. RED Revista de Educación a Distancia. 2006;(15). <a href="https://revistas.um.es/red/article/view/24311">revistas.um.es/red/article/view/24311</a></li>
+    <li>Aráez Campillo I (coord.), López Mengual IM, Martínez Díaz AM. Materiales de orientación metodológica para la educación de adultos. <a href="https://www.carm.es/edu/pub/20933%202022/04_contenido.html">carm.es/edu/pub/20933 2022/04_contenido.html</a></li>
+    <li>World Health Organization. HIV and AIDS. Geneva: WHO; 2026. <a href="https://www.who.int/news-room/fact-sheets/detail/hiv-aids">who.int/news-room/fact-sheets/detail/hiv-aids</a></li>
+    <li>UNAIDS. Undetectable = untransmittable: public health and HIV viral load suppression. Geneva: UNAIDS; 2024. <a href="https://www.unaids.org/sites/default/files/media_asset/undetectable-untransmittable_en.pdf">unaids.org (PDF)</a></li>
+    <li>UNESCO. Media and Information Literacy and Digital Competencies. París: UNESCO; 12 de abril de 2025. <a href="https://www.unesco.org/en/articles/media-and-information-literacy-and-digital-competencies">unesco.org</a></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Autores</b>
+    <ul><li>Abanto Montoya Marilyn</li><li>Tequen Quesquén Jenny del Pilar</li><li>Diaz Espinal, Juan Noe</li><li>Vásquez Idrogo Rosita Lizet</li><li>Tineo Barboza Zulay</li><li>Díaz Correa Alexandra</li></ul>
+    Curso: Herramientas Digitales · Ciclo II, sección Q · Docente: Bustamante Márquez, Luz Cesarina<br>
+    Escuela Profesional de Medicina Humana · Chiclayo, Perú · 2026
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('[role=tab]');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){
+      var on=x===t;x.setAttribute('aria-selected',on);
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+    });
+  });});
+  var M=[['Abrazar o dar la mano a una persona con VIH puede contagiarte.','m','Mito. Los contactos cotidianos como abrazar, besar o saludar no transmiten el VIH.'],['Los síntomas bastan para saber si tengo VIH.','m','Mito. Pueden confundirse con otras enfermedades. Solo las pruebas de laboratorio lo confirman.'],['Con tratamiento y carga viral indetectable, no se transmite el VIH por vía sexual.','r','Realidad. Es el mensaje de indetectable = intransmisible.'],['Las picaduras de mosquito transmiten el VIH.','m','Mito. Las picaduras de mosquitos u otros insectos no transmiten el virus.'],['VIH y sida son lo mismo.','m','Mito. El sida es la fase más avanzada, cuando los CD4 bajan de 200 células/mm³ o aparecen infecciones oportunistas.'],['El tratamiento antirretroviral elimina el virus del cuerpo.','m','Mito. No lo elimina, pero reduce la carga viral, protege las defensas y evita la transmisión sexual.']];
+  var mb=document.getElementById('myths');
+  M.forEach(function(m){var b=document.createElement('button');b.className='myth '+m[1];b.innerHTML='<span class="tag">¿Mito o realidad?</span><b>“'+m[0]+'”</b><span class="ans">'+m[2]+'</span>';
+    b.addEventListener('click',function(){b.classList.toggle('open');b.querySelector('.tag').textContent=b.classList.contains('open')?(m[1]=='m'?'Mito':'Realidad'):'¿Mito o realidad?';});mb.appendChild(b);});
+  var Q=[['¿Qué células ataca el VIH?',['Glóbulos rojos','Linfocitos T CD4','Plaquetas'],1,'Ataca los linfocitos T CD4, que coordinan la respuesta inmunitaria.'],
+    ['¿Cómo se confirma el diagnóstico de VIH?',['Por los síntomas','Por la apariencia física','Con pruebas de laboratorio y confirmación'],2,'Los síntomas no bastan: se necesitan pruebas de cribado y confirmatorias.'],
+    ['¿Cuál de estas situaciones NO transmite el VIH?',['Compartir jeringas','Compartir utensilios y alimentos','De gestante sin tratamiento a su hijo'],1,'Compartir utensilios o alimentos no transmite el virus.'],
+    ['¿Qué significa indetectable = intransmisible?',['Con medicación continua y carga viral indetectable no se transmite por vía sexual','El virus desaparece del cuerpo','Ya no hace falta tomar medicación'],0,'El TAR constante mantiene la carga viral indetectable, pero hay que seguir tomándolo.']];
+  var qb=document.getElementById('quizbox'),sc=document.getElementById('score'),pts=0,done=0;
+  Q.forEach(function(q){var d=document.createElement('div');d.className='qq';d.innerHTML='<h3>'+q[0]+'</h3>';var fb=document.createElement('p');fb.className='fb';
+    q[1].forEach(function(o,i){var b=document.createElement('button');b.textContent=o;b.addEventListener('click',function(){
+      d.querySelectorAll('button').forEach(function(x,j){x.disabled=true;if(j==q[2])x.classList.add('ok');});
+      if(i==q[2])pts++;else b.classList.add('bad');fb.textContent=(i==q[2]?'¡Correcto! ':'Casi. ')+q[3];done++;
+      if(done==Q.length)sc.textContent='Obtuviste '+pts+' de '+Q.length+(pts==Q.length?'. ¡Excelente!':'. Repasa las hojas y vuelve a intentarlo.');});d.appendChild(b);});
+    d.appendChild(fb);qb.appendChild(d);});
+  var pg=document.getElementById('prog');
+  addEventListener('scroll',function(){var h=document.documentElement;pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+  var links={};document.querySelectorAll('nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===e.target.id);});
+        var a=links[e.target.id];if(a&&a.scrollIntoView){a.parentNode.scrollLeft=a.offsetLeft-20;}}
+    });},{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('header[id],section[id]').forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
